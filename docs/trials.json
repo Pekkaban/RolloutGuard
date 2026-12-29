@@ -1,0 +1,66 @@
+[
+  {
+    "action": "rollback",
+    "final": "stable",
+    "metrics": {
+      "age": 0.628000020980835,
+      "count": 50,
+      "errors": 10,
+      "p95": 0.0095,
+      "up": 1
+    },
+    "observed_500": 10,
+    "profile": "errors",
+    "reason": "errors",
+    "seconds": 4.02,
+    "trial": "bffbeeb2f8ce"
+  },
+  {
+    "action": "rollback",
+    "final": "stable",
+    "metrics": {
+      "age": 0.2389998435974121,
+      "count": 50,
+      "errors": 0,
+      "p95": 0.4375,
+      "up": 1
+    },
+    "observed_500": 0,
+    "profile": "slow",
+    "reason": "latency",
+    "seconds": 7.48,
+    "trial": "9c1a2f78d3d2"
+  },
+  {
+    "action": "rollback",
+    "final": "stable",
+    "metrics": {
+      "age": null,
+      "count": null,
+      "errors": null,
+      "p95": null,
+      "up": 0
+    },
+    "observed_500": 0,
+    "profile": "blind",
+    "reason": "telemetry",
+    "seconds": 24.05,
+    "trial": "fa0ca28998f1"
+  },
+  {
+    "action": "promote",
+    "final": "candidate",
+    "metrics": {
+      "age": 0.7339999675750732,
+      "count": 50,
+      "errors": 0,
+      "p95": 0.0095,
+      "up": 1
+    },
+    "observed_500": 0,
+    "profile": "healthy",
+    "reason": "pass",
+    "seconds": 3.84,
+    "trial": "bc5e1d2397df"
+  }
+]

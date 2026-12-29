@@ -74,3 +74,29 @@ def render(rows):
     <section><h2>Verified trials</h2>{''.join(cards)}</section>
     <p>HTTP 500 counts come from the client. Rates and latency come from Prometheus.
     Missing samples appear as n/a. Elapsed time includes routing and scrape waits.</p></main></html>"""
+
+
+def replay(rows):
+    """Re-evaluate one archived batch and reject incomplete or inconsistent evidence."""
+    from rg.policy import decide
+    from rg.release import DRILLS, verify
+
+    if sorted(row["profile"] for row in rows) != sorted(DRILLS):
+        raise ValueError("expected one trial per profile")
+    for row in rows:
+        reason = decide(row["metrics"])
+        action = "promote" if reason == "pass" else "rollback"
+        if reason != row["reason"] or action != row["action"]:
+            raise ValueError("evidence disagrees with current policy")
+        verify(row)
+    return render(rows)
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="Replay a RolloutGuard JSON report as HTML")
+    parser.add_argument("results", type=Path)
+    print(replay(json.loads(parser.parse_args().results.read_text())))

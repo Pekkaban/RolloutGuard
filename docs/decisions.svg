@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="432" viewBox="0 0 1040 432" role="img" aria-labelledby="title desc">
+<title id="title">RolloutGuard release decisions in kind</title>
+<desc id="desc">HTTP errors, high p95 and missing metrics sent traffic back to stable. The healthy release stayed on the candidate.</desc>
+<rect width="1040" height="432" rx="19" fill="#0f1e32"/>
+<text x="38" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#97c9f7">ROLLOUTGUARD     /     KUBERNETES  +  PROMETHEUS</text>
+<text x="38" y="80" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#eaf2fb">Three rollbacks. One promotion.</text>
+<text x="742" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#a2b9d1">200 synthetic orders   /   4 trials</text>
+<text x="38" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#a2b9d1">SCENARIO</text>
+<text x="267" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#a2b9d1">HTTP 500</text>
+<text x="421" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#a2b9d1">p95 LATENCY</text>
+<text x="711" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#a2b9d1">ACTION</text>
+<text x="892" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#a2b9d1">LIVE SLOT</text>
+<rect x="34" y="146" width="967" height="1" fill="#304560" rx="0"/>
+<text x="38" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#eaf2fb">Bulk pricing fails</text>
+<text x="267" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#ffb774">10 / 50</text>
+<text x="421" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#eaf2fb">9.5 ms</text>
+<rect x="516" y="162" width="157" height="8" fill="#354b63" rx="4"/>
+<rect x="516" y="162" width="3" height="8" fill="#8abde9" rx="4"/>
+<rect x="594" y="157" width="2" height="18" fill="#d2e3f5" rx="0"/>
+<text x="711" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffb774">Rollback</text>
+<text x="892" y="174" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">stable</text>
+<rect x="34" y="205" width="967" height="1" fill="#304560" rx="0"/>
+<text x="38" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#eaf2fb">Slow responses</text>
+<text x="267" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">0 / 50</text>
+<text x="421" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#ffb774">437.5 ms</text>
+<rect x="516" y="221" width="157" height="8" fill="#354b63" rx="4"/>
+<rect x="516" y="221" width="137" height="8" fill="#ffb774" rx="4"/>
+<rect x="594" y="216" width="2" height="18" fill="#d2e3f5" rx="0"/>
+<text x="711" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffb774">Rollback</text>
+<text x="892" y="233" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">stable</text>
+<rect x="34" y="264" width="967" height="1" fill="#304560" rx="0"/>
+<text x="38" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#eaf2fb">Metrics missing</text>
+<text x="267" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">0 / 50</text>
+<text x="421" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#a2b9d1">No samples</text>
+<text x="711" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffb774">Rollback</text>
+<text x="892" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">stable</text>
+<rect x="34" y="323" width="967" height="1" fill="#304560" rx="0"/>
+<text x="38" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#eaf2fb">Healthy release</text>
+<text x="267" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">0 / 50</text>
+<text x="421" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#eaf2fb">9.5 ms</text>
+<rect x="516" y="339" width="157" height="8" fill="#354b63" rx="4"/>
+<rect x="516" y="339" width="3" height="8" fill="#8abde9" rx="4"/>
+<rect x="594" y="334" width="2" height="18" fill="#d2e3f5" rx="0"/>
+<text x="711" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#6ee7c2">Promote</text>
+<text x="892" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#eaf2fb">candidate</text>
+<rect x="34" y="383" width="967" height="1" fill="#304560" rx="0"/>
+<text x="38" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a2b9d1">Limits     2% errors     /     250 ms p95     /     5 s sample age</text>
+<text x="744" y="411" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a2b9d1">Source     GitHub Actions</text>
+</svg>

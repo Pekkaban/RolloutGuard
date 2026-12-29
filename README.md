@@ -7,6 +7,16 @@
 
 [GitHub](https://github.com/Pekkaban/RolloutGuard) · [GitLab](https://gitlab.com/zhantore2004year/rolloutguard) · [Release policy](rg/policy.py) · [Alert rules](monitoring/rules.yml)
 
+[![Three rollbacks and one promotion. Errors reached 20%, the slow trial reached 437.5 ms p95 and the healthy trial reached 9.5 ms.](docs/decisions.svg)](https://github.com/Pekkaban/RolloutGuard/actions/runs/52575814615)
+
+Measured in [GitHub Actions run 1](https://github.com/Pekkaban/RolloutGuard/actions/runs/52575814615) · [Raw observations](docs/trials.json) · [Prometheus rule tests](https://gitlab.com/zhantore2004year/rolloutguard/-/pipelines/3261003432)
+
+The slow trial returned **zero HTTP errors**. It still triggered a rollback because the estimated p95 reached **437.5 ms**. Readiness and error rate alone would have missed it.
+
+## Replay the evidence without a cluster
+
+From a checkout, run `python3 -m rg.report docs/trials.json > report.html` and open `report.html` locally. This replays the recorded observations using the current policy. To measure a fresh deployment, follow the cluster instructions below.
+
 ## Four releases, one experiment
 
 Each trial sends 40 single-item orders and 10 bulk orders through the same ClusterIP. The fault is configured before the rollout. The policy sees only measurements. The test harness checks the expected decision and the final route separately.
