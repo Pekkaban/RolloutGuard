@@ -1,0 +1,31 @@
+name: RolloutGuard
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test policy, routing and HTTP behavior
+        run: python -m unittest discover -s tests -v
+      - name: Install kind
+        uses: helm/kind-action@v1
+        with:
+          install_only: true
+      - name: Deploy, exercise four releases and verify each live route
+        run: bash scripts/demo.sh
+      - name: Archive release evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14

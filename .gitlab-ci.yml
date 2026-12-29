@@ -1,0 +1,15 @@
+stages: [test]
+tests:
+  stage: test
+  image: python:3.12-slim-bookworm
+  script:
+    - python -m unittest discover -s tests -v
+    - bash -n scripts/demo.sh
+prometheus:
+  stage: test
+  image:
+    name: prom/prometheus:v3.5.0
+    entrypoint: [""]
+  script:
+    - /bin/promtool check config monitoring/prometheus.yml
+    - /bin/promtool test rules monitoring/rules.test.yaml

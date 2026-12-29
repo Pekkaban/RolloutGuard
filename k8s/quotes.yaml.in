@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: __SLOT__
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: quotes, slot: __SLOT__}
+  template:
+    metadata:
+      labels: {app: quotes, slot: __SLOT__}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 2
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: quotes
+          image: rolloutguard:lab
+          imagePullPolicy: Never
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: SLOT, value: "__SLOT__"}
+            - {name: TRIAL, value: "baseline"}
+            - {name: PROFILE, value: "healthy"}
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 1
+          livenessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 25m, memory: 48Mi}
+            limits: {cpu: 500m, memory: 160Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: __SLOT__
+spec:
+  selector: {app: quotes, slot: __SLOT__}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

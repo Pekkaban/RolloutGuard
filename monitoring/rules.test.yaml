@@ -1,0 +1,43 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1s
+tests:
+  - interval: 1s
+    input_series:
+      - series: 'up{job="quotes",instance="candidate:8080"}'
+        values: '0x9'
+      - series: 'quote_errors_total{job="quotes",trial="bad"}'
+        values: '10x9'
+      - series: 'quote_duration_seconds_count{job="quotes",trial="bad"}'
+        values: '50x9'
+      - series: 'quote_errors_total{job="quotes",trial="limit"}'
+        values: '1x9'
+      - series: 'quote_duration_seconds_count{job="quotes",trial="limit"}'
+        values: '50x9'
+      - series: 'quote_duration_seconds_count{job="quotes",trial="slow"}'
+        values: '50x9'
+      - series: 'quote_duration_seconds_bucket{job="quotes",trial="slow",le="0.25"}'
+        values: '40x9'
+      - series: 'quote_duration_seconds_bucket{job="quotes",trial="slow",le="0.5"}'
+        values: '50x9'
+      - series: 'quote_duration_seconds_bucket{job="quotes",trial="slow",le="+Inf"}'
+        values: '50x9'
+    alert_rule_test:
+      - eval_time: 4s
+        alertname: QuoteScrapeFailed
+        exp_alerts: []
+      - eval_time: 6s
+        alertname: QuoteScrapeFailed
+        exp_alerts:
+          - exp_labels: {job: quotes, instance: "candidate:8080", severity: warning}
+            exp_annotations: {summary: "Quote API metrics unavailable on candidate:8080"}
+      - eval_time: 6s
+        alertname: QuoteErrorsHigh
+        exp_alerts:
+          - exp_labels: {job: quotes, trial: bad, severity: critical}
+            exp_annotations: {summary: "Quote error ratio exceeds 2% for bad"}
+      - eval_time: 6s
+        alertname: QuoteLatencyHigh
+        exp_alerts:
+          - exp_labels: {job: quotes, trial: slow, severity: warning}
+            exp_annotations: {summary: "Quote p95 exceeds 250 ms for slow"}

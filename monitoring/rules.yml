@@ -1,0 +1,23 @@
+groups:
+  - name: quote-health
+    rules:
+      - alert: QuoteScrapeFailed
+        expr: up{job="quotes"} == 0
+        for: 5s
+        labels: {severity: warning}
+        annotations:
+          summary: "Quote API metrics unavailable on {{ $labels.instance }}"
+      - alert: QuoteErrorsHigh
+        expr: |
+          (quote_errors_total{job="quotes"} / quote_duration_seconds_count{job="quotes"} > 0.02)
+          and quote_duration_seconds_count{job="quotes"} >= 50
+        labels: {severity: critical}
+        annotations:
+          summary: "Quote error ratio exceeds 2% for {{ $labels.trial }}"
+      - alert: QuoteLatencyHigh
+        expr: |
+          (histogram_quantile(0.95, quote_duration_seconds_bucket{job="quotes"}) > 0.25)
+          and quote_duration_seconds_count{job="quotes"} >= 50
+        labels: {severity: warning}
+        annotations:
+          summary: "Quote p95 exceeds 250 ms for {{ $labels.trial }}"
